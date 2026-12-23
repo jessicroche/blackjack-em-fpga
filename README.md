@@ -1,53 +1,48 @@
 # Blackjack em FPGA (VHDL)
 
-Este projeto implementa o jogo de Blackjack (21) em uma FPGA DE1 - Cyclone II, utilizando VHDL. O sistema é composto por duas máquinas de estados finitas (FSMs): uma para o controle do jogo e outra para a geração de cartas (aleatória ou manual). O projeto foi desenvolvido para a disciplina de Sistemas Digitais na UFFS.
+Implementação do jogo de Blackjack (21) em VHDL, desenvolvida para a FPGA DE1 com Cyclone II, como projeto final da disciplina de Sistemas Digitais da Universidade Federal da Fronteira Sul (UFFS).
+
+O projeto utiliza máquinas de estados finitos (FSMs) para controlar o fluxo do jogo e a geração de cartas, permitindo a interação por meio dos componentes físicos da FPGA.
 
 ## Funcionalidades
 
-- Distribuição automática de cartas para jogador e dealer
-- Lógica completa de HIT, STAY, vitória, derrota e empate
-- Ás tratado como 1 ou 11 automaticamente
-- Geração de cartas aleatória ou manual (para testes)
-- Exibição das cartas e somas em displays de 7 segmentos
-- Indicação de vitória, derrota e empate por LEDs
-- Reset do jogo via botão START
+- Distribuição de cartas para jogador e dealer;
+- Controle das rodadas por meio das ações HIT e STAY;
+- Verificação de vitória, derrota e empate;
+- Tratamento automático do Ás como 1 ou 11;
+- Geração de cartas em modo aleatório ou manual;
+- Exibição das cartas e pontuações em displays de 7 segmentos;
+- Indicação do resultado por meio de LEDs;
+- Reinicialização da partida pelo botão START.
 
-## Estrutura do Projeto
+## Implementação
 
-```
-Blackjack/
-├── codigos em VHDL/
-│   ├── blackjack.vhd         -- FSM principal do jogo
-│   ├── cards.vhd             -- Gerador de cartas (aleatório/manual)
-│   └── top_blackjack.vhd     -- Top-level para integração e mapeamento FPGA
-├── quartus_blackjack/        -- Projeto Quartus II
-├── arquivos de texto/        -- Documentação, imagens e relatório
-└── README.md
-```
+O sistema é dividido em duas máquinas de estados finitos:
 
+- **Controle do jogo:** gerencia as rodadas, as ações do jogador e do dealer e a determinação dos resultados.
+- **Geração de cartas:** controla a obtenção das cartas, permitindo geração aleatória ou entrada manual para testes.
 
+A integração dos módulos é realizada em um componente de nível superior, responsável pela comunicação com os dispositivos físicos da FPGA.
 
 ## Mapeamento FPGA
 
-| Sinal        | FPGA         | Função                        |
-|--------------|--------------|-------------------------------|
-| clk          | KEY(0)       | Clock                         |
-| reset/start  | KEY(1)       | Reset do sistema              |
-| hit          | SW(0)        | HIT (pedir carta)             |
-| stay         | SW(1)        | STAY (parar)                  |
-| reqManual    | SW(5)        | Modo manual de carta          |
-| cartaManual  | SW(9:6)      | Valor da carta manual         |
-| Plose        | LEDR(0)      | Derrota                       |
-| TIE          | LEDR(1)      | Empate                        |
-| Pwin         | LEDR(2)      | Vitória                       |
-| HEX0         | HEX0         | Dígito 1 da soma              |
-| HEX1         | HEX1         | Dígito 2 da soma              |
-| HEX3         | HEX3         | Carta atual (hexadecimal)     |
-
+| Sinal | Componente | Função |
+|---|---|---|
+| `clk` | KEY(0) | Clock |
+| `reset/start` | KEY(1) | Reinicialização |
+| `hit` | SW(0) | Solicitar carta |
+| `stay` | SW(1) | Encerrar jogada |
+| `reqManual` | SW(5) | Ativar modo manual |
+| `cartaManual` | SW(9:6) | Valor da carta manual |
+| `Plose` | LEDR(0) | Derrota |
+| `TIE` | LEDR(1) | Empate |
+| `Pwin` | LEDR(2) | Vitória |
+| `HEX0` e `HEX1` | Displays de 7 segmentos | Pontuação |
+| `HEX3` | Display de 7 segmentos | Carta atual |
 
 ## Autores
 
 - Arthur Emanuel da Silva
 - Jéssica Brito da Silva
 
-**UFFS - Ciência da Computação - Sistemas Digitais - 2025**
+**UFFS — Ciência da Computação — Sistemas Digitais — 2025**
